@@ -10,7 +10,7 @@ legacysupport.newest_darwin_requires_legacy 15
 
 name                libfido2
 version             1.17.0
-revision            1
+revision            0
 
 homepage            https://developers.yubico.com/libfido2/
 master_sites        ${homepage}Releases/
@@ -84,5 +84,9 @@ configure.args-append \
                     -DBUILD_TESTS=ON \
                     -DBUILD_TOOLS=ON \
                     -DUSE_HIDAPI=OFF
+
+variant pcsc description "Enable experimental PCSC support" {
+    configure.args-append -DUSE_PCSC=ON
+}
 
 test.run            yes
