@@ -1,0 +1,20 @@
+--- src/gnutls.c.org	2026-12-06 11:02:49
++++ src/gnutls.c	2026-12-06 11:08:33
+@@ -1572,6 +1572,17 @@
+       (result, list2 (QCsafe_renegotiation,
+ 		      gnutls_safe_renegotiation_status (state) ? Qt : Qnil));
+ 
++  {
++    gnutls_group_t group = gnutls_group_get (state);
++    if (group != GNUTLS_GROUP_INVALID)
++      {
++        const char *group_name = gnutls_group_get_name (group);
++        if (group_name)
++          result = Fcons (intern (":group"),
++                          Fcons (build_string (group_name), result));
++      }
++  }
++
+   return result;
+ }
+ 

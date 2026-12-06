@@ -425,6 +425,11 @@ variant inline description {Use inline patch} {
 }
 default_variants-append     +inline
 
+variant gnutls_group description {Include :group in gnutls-peer-status output} {
+    patchfiles-append   patch-gnutls-group.diff
+}
+default_variants-append     +gnutls_group
+
 post-patch {
     file copy -force ${filespath}/EmacsLG1-Default.icns ${worksrcpath}/nextstep/Cocoa/Emacs.base/Contents/Resources/Emacs.icns
 }
