@@ -1,0 +1,26 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*-
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           meson 1.0
+
+github.setup        smuellerDD leancrypto 1.9.1 v
+github.tarball_from archive
+categories          security devel
+license             {BSD GPL-2}
+maintainers         nomaintainer
+
+description         Minimalistic cryptographic library with PQC support
+long_description    ${description} usable for bare-metal and user-space environments.
+
+checksums           rmd160  ded2c1fb79e03887a8c5a04250b08aef3dbdc390 \
+                    sha256  c3fe73e0e164d69e8c88c64b1649513f8e4f41c2f541614a9c4298f6368aa194 \
+                    size    52865080
+
+compiler.c_standard 2011
+
+test.run            yes
+test.cmd            meson
+test.target         test --suite regression
+
+github.livecheck.regex  {([0-9.]+)}
