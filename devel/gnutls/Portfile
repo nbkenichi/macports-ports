@@ -179,6 +179,12 @@ if {${universal_possible} && [variant_isset universal]} {
         --build=${build_arch}-apple-${os.platform}${os.major}
 }
 
+variant leancrypto description {Enable post-quantum cryptography support via leancrypto} {
+    depends_lib-append      port:leancrypto
+    configure.args-delete   --without-leancrypto
+    configure.args-append   --with-leancrypto
+}
+
 test.run        yes
 test.target     check
 
